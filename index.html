@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Millennial Nostalgia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f9d9ed;
+      font: 18px system-ui;
+      color: #38234e;
+    }
+
+    main {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 24px;
+      background: #fff9ed;
+      border: 3px solid #38234e;
+      border-radius: 24px;
+      box-shadow: 7px 7px #a98bc9;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    small {
+      font-weight: bold;
+      color: #76548e;
+    }
+
+    button {
+      font: inherit;
+      font-weight: bold;
+      background: #e4d6ff;
+      border: 2px solid #38234e;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 5px;
+      cursor: pointer;
+      box-shadow: 2px 3px #38234e;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    #wheel {
+      width: 190px;
+      height: 190px;
+      border: 5px solid #38234e;
+      border-radius: 50%;
+      margin: 20px auto;
+      background: conic-gradient(
+        #ff9acb 0 25%,
+        #ffe18a 25% 50%,
+        #a5dfd6 50% 75%,
+        #bda8ff 75%
+      );
+      display: grid;
+      place-items: center;
+      transition: transform 1.2s;
+    }
+
+    #wheel b {
+      background: white;
+      border-radius: 50%;
+      padding: 20px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+    }
+
+    footer {
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 420px;
+      background: #e9ddff;
+      border: 2px solid;
+      display: block;
+      margin: auto;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+
+  <script>
+    const app = document.querySelector('#app');
+    let item = 0, a = 0, b = 0, target = 0, score = 0, lives = 3, timer = null;
+
+    const objects = ['Yearbook', 'Hall pass', 'Folded note', 'Disc case'];
+    const puzzles = [
+      ['Which year is printed on the 2007 yearbook?', ['2005', '2007', '2009'], 1],
+      ['Room 12 is after room 11. Which room comes next?', ['12', '13', '14'], 1],
+      ['The note says “meet after 3”. Which time fits?', ['2:30', '3:30', '1:30'], 1],
+      ['Which device reads a CD?', ['Scanner', 'Disc drive', 'Printer'], 1]
+    ];
+
+    function show(s) {
+      app.innerHTML =
+        s + '<footer>Millennial Nostalgia · Private prototype · All rights reserved</footer>';
+    }
+
+    function home() {
+      clearInterval(timer);
+      show(`
+        <small>★ REWIND TO THE 2000s ★</small>
+        <h1>Millennial Nostalgia</h1>
+        <p>Relive the memories, solve the mysteries. Which experience would you like to relive?</p>
+        <button onclick="intro()">🎬 Teenage Drama</button>
+        <button disabled>💬 Internet Friendships · coming soon</button>
+        <button disabled>💻 After-School Computer Time · coming soon</button>
+        <button disabled>🎤 Music and Style · coming soon</button>
+      `);
+    }
+
+    function intro() {
+      show(`
+        <small>2007 · FRIDAY · 3:15 PM</small>
+        <h1>Prom Night Panic</h1>
+        <p>You're Alex, the student director of tonight's prom video. The final cut has vanished from the media room, and the screening is tonight! Find the missing footage before the whole school arrives.</p>
+        <p>Three challenges stand between you and prom night: spin the wheel, explore the room, and beat the arcade.</p>
+        <button onclick="wheel()">Start adventure</button>
+      `);
+    }
+
+    function wheel() {
+      show(`
+        <small>CHALLENGE 1 / 3</small>
+        <h1>Spin the wheel</h1>
+        <div id="wheel"><b>★</b></div>
+        <button id="spin" onclick="spin()">Spin!</button>
+      `);
+    }
+
+    function spin() {
+      item = Math.floor(Math.random() * 4);
+      document.querySelector('#spin').disabled = true;
+      document.querySelector('#wheel').style.transform =
+        `rotate(${1440 + 315 - item * 90}deg)`;
+
+      setTimeout(() => {
+        let p = puzzles[item];
+        show(
+          `<small>YOU FOUND: ${objects[item]}</small>
+          <h1>${p[0]}</h1>` +
+          p[1].map((x, i) => `<button onclick="answer(${i})">${x}</button>`).join('') +
+          '<p id="hint"></p>'
+        );
+      }, 1250);
+    }
+
+    function answer(i) {
+      if (i !== puzzles[item][2]) {
+        document.querySelector('#hint').textContent = 'Try again!';
+        return;
+      }
+      a = 1 + Math.floor(Math.random() * 22);
+      scene();
+    }
+
+    function scene() {
+      show(`
+        <small>CHALLENGE 2 / 3 · CLUE ${a}</small>
+        <h1>Search the media room</h1>
+        <p>Find the backup disc. The note says it is near the computer.</p>
+        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="220" fill="#f6d6ad"/>
+          <path d="M0 160H360V220H0" fill="#b99bc9"/>
+          <g onclick="miss()" style="cursor:pointer">
+            <rect x="12" y="25" width="70" height="150" rx="4" fill="#79a9c7" stroke="#38234e" stroke-width="3"/>
+            <path d="M12 75H82M12 125H82" stroke="#38234e"/>
+            <text x="22" y="55" font-size="12">LOCKER</text>
+          </g>
+          <rect x="110" y="128" width="155" height="16" fill="#a66d56"/>
+          <path d="M120 144V200M250 144V200" stroke="#754c48" stroke-width="9"/>
+          <g onclick="miss()" style="cursor:pointer">
+            <rect x="140" y="55" width="88" height="65" rx="8" fill="#aab7ca" stroke="#38234e" stroke-width="3"/>
+            <rect x="150" y="65" width="68" height="44" fill="#5b517c"/>
+            <text x="157" y="92" fill="white" font-size="11">NO FILE!</text>
+          </g>
+          <g onclick="found()" style="cursor:pointer">
+            <ellipse cx="240" cy="124" rx="15" ry="5" fill="#e9faff" stroke="#67518a"/>
+            <ellipse cx="240" cy="124" rx="3" ry="2" fill="#67518a"/>
+          </g>
+          <g onclick="miss()" style="cursor:pointer">
+            <rect x="280" y="40" width="65" height="85" fill="#ff9acb" stroke="#38234e"/>
+            <text x="288" y="65" font-size="13">PROM</text>
+            <text x="288" y="85" font-size="13">2007</text>
+          </g>
+        </svg>
+        <p id="hint"></p>
+      `);
+    }
+
+    function miss() {
+      document.querySelector('#hint').textContent = 'Nothing here. Keep looking!';
+    }
+
+    function found() {
+      b = 1 + Math.floor(Math.random() * 22);
+      target = a + b;
+      show(`
+        <small>BACKUP FOUND!</small>
+        <h1>Crack the arcade code</h1>
+        <p>Your two clues are ${a} and ${b}. Add them to discover your target score.</p>
+        <input id="code" type="number" style="font:inherit;width:100px">
+        <button onclick="check()">Unlock arcade</button>
+        <p id="hint"></p>
+      `);
+    }
+
+    function check() {
+      if (+document.querySelector('#code').value === target) arcade();
+      else document.querySelector('#hint').textContent = 'Try adding the two clues again.';
+    }
+
+    let x = 1, fall = [], tick = 0;
+
+    function arcade() {
+      score = 0;
+      lives = 3;
+      x = 1;
+      fall = [];
+      tick = 0;
+
+      show(`
+        <small>CHALLENGE 3 / 3</small>
+        <h1>Adulting Simulator</h1>
+        <p>Collect happiness, dodge responsibilities. Target: ${target}</p>
+        <p id="stats"></p>
+        <canvas id="game" width="300" height="300"></canvas>
+        <button onclick="move(-1)">◀</button>
+        <button onclick="move(1)">▶</button>
+        <button onclick="finish()">End run</button>
+      `);
+
+      timer = setInterval(frame, 50);
+      frame();
+    }
+
+    function move(d) {
+      x = Math.max(0, Math.min(2, x + d));
+    }
+
+    document.addEventListener('keydown', e => {
+      if (timer && document.querySelector('#game')) {
+        if (e.key === 'ArrowLeft') move(-1);
+        if (e.key === 'ArrowRight') move(1);
+      }
+    });
+
+    function frame() {
+      let c = document.querySelector('#game');
+      if (!c) return;
+      let g = c.getContext('2d');
+
+      g.clearRect(0, 0, 300, 300);
+      g.strokeStyle = '#c2acd9';
+      [100, 200].forEach(n => {
+        g.beginPath();
+        g.moveTo(n, 0);
+        g.lineTo(n, 300);
+        g.stroke();
+      });
+
+      if (tick++

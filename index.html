@@ -1,377 +1,647 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Prom Night Panic</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Millennial Nostalgia | Pri Plays</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(135deg,#fbd3e9,#b8a8ed);font:17px system-ui,sans-serif;color:#38234e;min-height:100vh}
-    main{max-width:800px;margin:24px auto;background:#fff9ed;border:3px solid #38234e;border-radius:24px;padding:22px;box-shadow:7px 7px #9278ba}
-    button{font:inherit;font-weight:bold;color:inherit;background:#e4d6ff;border:2px solid #38234e;border-radius:12px;padding:12px;margin:5px;cursor:pointer}
-    button:disabled{opacity:.5}
-    small{font-weight:bold;letter-spacing:2px}
-    h1{font-size:clamp(28px,6vw,48px);margin:12px 0}
-    .cast{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    .person{width:130px;text-align:center;animation:enter .6s both}
-    .person svg{width:100%;filter:drop-shadow(3px 4px 0 #d5b8df)}
-    @keyframes enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-    .stage{position:relative;max-width:650px;margin:auto}
-    .stage svg{width:100%;display:block}
-    .hot{cursor:pointer;outline:none}
-    .hot:hover,.hot:focus{filter:brightness(1.2)}
-    .wheel{width:min(75vw,320px);margin:auto;transition:transform 2.6s cubic-bezier(.12,.75,.15,1)}
-    .wheel svg{width:100%;display:block}
-    .pointer{text-align:center;font-size:32px;line-height:1}
-    .note{background:#fff0b9;padding:15px;border-radius:8px;white-space:pre-line}
-    .hud{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
-    .hud span{background:#f1e5fa;padding:7px;border-radius:8px}
-    .beat{font-size:65px;text-align:center;animation:enter .25s}
-    .hint{min-height:28px}
-    footer{font-size:12px;margin-top:24px}
-    input{font:inherit;width:100px;padding:10px}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    :root {
+      --ink: #241638;
+      --cream: #fffaf2;
+      --lilac: #ece1ff;
+      --pink: #ff6fb5;
+      --cyan: #48d6d2;
+      --gold: #ffcf56;
+      --mint: #8ff0c2;
+      --coral: #ff8566;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: #2c1d4c;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 111, 181, 0.38), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(72, 214, 210, 0.32), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 207, 86, 0.25), transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      padding: 16px 12px 32px;
+    }
+
+    .window {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 14px 0 rgba(19, 10, 34, 0.45), 8px 8px 0 #ff6fb5;
+      overflow: hidden;
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, #3c2668, #6b3fa0, #d84b9a);
+      color: #fff;
+      border-bottom: 3px solid var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .dots { display: flex; gap: 7px; align-items: center; }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid var(--ink); display: inline-block;
+    }
+
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font: 700 13px 'Space Grotesk', sans-serif;
+      cursor: pointer;
+      box-shadow: none;
+      margin: 0;
+    }
+    .mini-btn:hover { background: rgba(255, 255, 255, 0.32); }
+
+    #app { padding: 22px; }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      margin: 6px 0 12px;
+      line-height: 1.12;
+    }
+    h1 { font-size: clamp(28px, 5.5vw, 42px); }
+    h2 { font-size: clamp(22px, 4vw, 30px); }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--gold);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .lead { font-size: 16px; line-height: 1.5; margin: 0 0 18px; color: #432d63; }
+
+    button {
+      font: 700 16px 'Space Grotesk', sans-serif;
+      color: var(--ink);
+      background: var(--gold);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+      touch-action: manipulation;
+    }
+    button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); filter: brightness(1.03); }
+    button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.pink { background: #ff9fd0; }
+    button.cyan { background: #90ebe7; }
+    button.lilac { background: #dccbff; }
+    button.mint { background: var(--mint); }
+
+    /* Story Selector Cards */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .story-card {
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 5px 5px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform 0.15s;
+    }
+    .story-card:hover { transform: translateY(-4px); }
+    .story-year {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: #7c4db8;
+    }
+    .story-card h3 { font-size: 21px; margin: 6px 0 8px; }
+    .story-card p { font-size: 14px; line-height: 1.45; margin: 0 0 14px; color: #4f3a6e; }
+    .story-preview { display: flex; justify-content: center; margin-bottom: 8px; }
+
+    /* HUD Bar */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: #f3ebff;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pill {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+    .pill.got { background: var(--mint); }
+
+    /* Animated Character Stage */
+    .stage-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .char-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 148px;
+      animation: popIn 0.45s cubic-bezier(0.2, 1.25, 0.4, 1) both;
+    }
+    .char-wrap.small { width: 112px; }
+    .char-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 6px 0 rgba(36, 22, 56, 0.18));
+    }
+    .char-body { animation: idleBob 2.6s ease-in-out infinite; transform-origin: 70px 125px; }
+    .char-wrap:nth-child(2) .char-body { animation-delay: -1.1s; }
+    .char-eyes { animation: blink 4.2s infinite; transform-origin: 70px 66px; }
+    .char-wrap:nth-child(2) .char-eyes { animation-delay: -1.7s; }
+    .char-talking .char-mouth { animation: talk 0.22s ease-in-out infinite alternate; transform-origin: 70px 84px; }
+    .char-sparkle { animation: twinkle 1.6s ease-in-out infinite alternate; }
+    .char-tag {
+      margin-top: -6px;
+      background: var(--ink);
+      color: #fff;
+      font: 700 13px 'Fredoka', sans-serif;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.92); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(0.7deg); }
+    }
+    @keyframes blink {
+      0%, 45%, 49%, 100% { transform: scaleY(1); }
+      47% { transform: scaleY(0.08); }
+    }
+    @keyframes talk {
+      from { transform: scaleY(0.65); }
+      to { transform: scaleY(1.35); }
+    }
+    @keyframes twinkle {
+      from { opacity: 0.35; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Speech Bubble */
+    .dialogue {
+      position: relative;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin: 12px 0 16px;
+      box-shadow: 4px 4px 0 #d5c2f7;
+      text-align: left;
+      animation: popIn 0.3s ease-out both;
+    }
+    .speaker-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8a3fb8;
+      margin-bottom: 4px;
+    }
+    .dialogue p { margin: 0; font-size: 16px; line-height: 1.5; }
+
+    /* Challenge 1: Wheel */
+    .wheel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .pointer {
+      font-size: 32px;
+      line-height: 0.9;
+      color: #ff4785;
+      filter: drop-shadow(0 3px 0 var(--ink));
+      z-index: 2;
+      margin-bottom: -10px;
+    }
+    .wheel-ring {
+      width: min(76vw, 310px);
+      height: min(76vw, 310px);
+      border-radius: 50%;
+      padding: 8px;
+      background: var(--ink);
+      box-shadow: 0 8px 0 rgba(36, 22, 56, 0.25);
+    }
+    .wheel-spin {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transition: transform 3.1s cubic-bezier(0.14, 0.86, 0.22, 1);
+    }
+    .wheel-spin svg { width: 100%; height: 100%; display: block; }
+    .legend {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-top: 12px; font-size: 13px; font-weight: 700;
+    }
+    .legend span {
+      background: #fff; border: 2px solid var(--ink);
+      border-radius: 999px; padding: 4px 10px;
+    }
+
+    /* Trivia Options */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .options button {
+      text-align: left;
+      margin: 0;
+      background: #fff;
+    }
+    .options button:hover:not(:disabled) { background: #f3e9ff; }
+
+    /* Challenge 2: Hidden Object Scene */
+    .scene-frame {
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #241638;
+      box-shadow: 5px 5px 0 #c9b5ec;
+      margin: 12px 0;
+    }
+    .scene-frame svg { width: 100%; height: auto; display: block; }
+    .hotspot { cursor: pointer; transition: filter 0.15s, transform 0.15s; transform-box: fill-box; transform-origin: center; }
+    .hotspot:hover, .hotspot:focus { filter: brightness(1.16) drop-shadow(0 0 6px #fff3a1); outline: none; }
+
+    /* Clue Zoom / Evidence Card */
+    .evidence-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .clue-card {
+      background: #fff4c2;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 155px;
+      text-align: center;
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    .clue-card:nth-child(2) { background: #d6f7f5; transform: rotate(1.5deg); }
+    .clue-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 44px;
+      line-height: 1;
+      color: #d9387a;
+      margin: 6px 0;
+    }
+
+    /* Challenge 3: Code Input & Arcade */
+    .code-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .code-box input {
+      width: 120px;
+      text-align: center;
+      font: 700 28px 'Fredoka', sans-serif;
+      padding: 10px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .arcade-shell {
+      background: #171329;
+      color: #ffdf9d;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 12px;
+      text-align: center;
+      font-family: 'Space Grotesk', monospace;
+    }
+    .arcade-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 340px;
+      margin: 0 auto 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .progress-track {
+      max-width: 340px;
+      height: 12px;
+      margin: 0 auto 12px;
+      background: #2f264a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #564580;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffcf56, #ff6fb5);
+      transition: width 0.15s;
+    }
+    canvas#arcadeCanvas {
+      width: min(92vw, 340px);
+      height: auto;
+      background: #29223e;
+      border-radius: 14px;
+      border: 2px solid #5a4887;
+      display: block;
+      margin: 0 auto 10px;
+      touch-action: none;
+    }
+    .arcade-controls button {
+      background: #ffcf77;
+      color: #171329;
+      padding: 12px 22px;
+      font-size: 18px;
+      box-shadow: 0 4px 0 #8a6429;
+      user-select: none;
+      touch-action: none;
+    }
+    .arcade-msg {
+      min-height: 22px;
+      font-size: 13px;
+      color: #d9c8ff;
+      margin: 8px 0 4px;
+    }
+
+    .feedback {
+      min-height: 24px;
+      font-weight: 700;
+      color: #b82963;
+      margin: 8px 0;
+    }
+    .feedback.ok { color: #197a54; }
+
+    .center { text-align: center; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #6a568a;
+      padding: 0 16px 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <main id="app">Loading Prom Night Panic... (If you stay on this message, JavaScript is blocked here or the paste was cut off.)</main>
+  <div class="window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot" style="background:#ff6b8b"></span>
+        <span class="dot" style="background:#ffcf56"></span>
+        <span class="dot" style="background:#7ce8b3"></span>
+        <span style="margin-left:6px">MILLENNIAL_NOSTALGIA.EXE</span>
+      </div>
+      <div class="top-actions">
+        <button class="mini-btn" id="soundBtn" type="button" onclick="G.toggleSound()">🔊 SFX</button>
+        <button class="mini-btn" type="button" onclick="G.home()">🏠 Stories</button>
+      </div>
+    </div>
+    <main id="app">Loading Millennial Nostalgia...</main>
+    <footer>Pri Plays · Millennial Nostalgia × Adulting Simulator · 100% Free &amp; Single-File</footer>
+  </div>
+
   <script>
-    window.onerror = function (msg, url, line) {
-      document.querySelector('#app').innerHTML =
-        '<b>Script error (line ' + line + '):</b> ' + msg;
+  (function () {
+    const app = document.getElementById('app');
+
+    // --- Free Web Audio API Retro Sound Effects (Zero external files) ---
+    let soundOn = true;
+    let audioCtx = null;
+
+    function tone(freq, dur = 0.09, type = 'triangle', vol = 0.08, delay = 0) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const t = audioCtx.currentTime + delay;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+      } catch (_) {}
+    }
+
+    const sfx = {
+      click: () => tone(540, 0.05, 'triangle', 0.06),
+      good: () => { tone(587, 0.08, 'triangle', 0.08, 0); tone(880, 0.14, 'triangle', 0.09, 0.08); },
+      bad: () => { tone(210, 0.14, 'sawtooth', 0.06, 0); tone(155, 0.18, 'sawtooth', 0.06, 0.1); },
+      win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.16, 'triangle', 0.09, i * 0.09)),
+      tick: () => tone(780, 0.025, 'square', 0.03)
     };
-  </script>
-  <script>
-    const app = document.querySelector('#app');
-    let route, clues = [], mistakes = 0, step = 0, score = 0, sequence = [], timer, locked = false;
 
-    const people = {
-      Ashley: ['#593628', '#f3bf98', '#e88dbd'],
-      Maya: ['#261e2b', '#a86c48', '#6cb7a8'],
-      Josh: ['#80502e', '#edb58e', '#789ad4'],
-      Madison: ['#e8b75a', '#f7cba9', '#e96d9f'],
-      Brittany: ['#8c482c', '#e9ad85', '#ad8bdc'],
-      Chloe: ['#34252d', '#b87d58', '#e7b75f'],
-      Ryan: ['#503527', '#e8b38d', '#6983b8']
+    // --- Animated Character Cast (Pure SVG + CSS animation) ---
+    const CHARS = {
+      maya:  { name: 'Maya',  bg: '#ffd6ec', hair: '#2c1e35', hairHi: '#5a3f6e', skin: '#d89a6c', shirt: '#ff6fb5', accent: '#ffcf56', style: 'bun', acc: 'starclip' },
+      toby:  { name: 'Toby',  bg: '#cff4f2', hair: '#734424', hairHi: '#9e6239', skin: '#f3c19d', shirt: '#48b8d6', accent: '#ffffff', style: 'spiky', acc: 'headphones' },
+      chloe: { name: 'Chloe', bg: '#fff0b8', hair: '#e8b54c', hairHi: '#ffe08a', skin: '#f8cba8', shirt: '#a464e8', accent: '#ffcf56', style: 'long', acc: 'tiara' },
+      sam:   { name: 'Sam',   bg: '#d7e6ff', hair: '#1f2338', hairHi: '#424b73', skin: '#f0be9a', shirt: '#5b7cff', accent: '#ffcf56', style: 'fluffy', acc: 'glasses' },
+      jess:  { name: 'Jess',  bg: '#f0d8ff', hair: '#7a2538', hairHi: '#b33f59', skin: '#eab38f', shirt: '#ff7b5c', accent: '#fff4c2', style: 'bob', acc: 'starclip' },
+      alex:  { name: 'Alex',  bg: '#d4f7e4', hair: '#473021', hairHi: '#735039', skin: '#c4865a', shirt: '#34b38a', accent: '#ffffff', style: 'spiky', acc: 'headphones' },
+      leo:   { name: 'Leo',   bg: '#ffe3c4', hair: '#38251d', hairHi: '#634335', skin: '#e8b087', shirt: '#ff8552', accent: '#36244f', style: 'cap', acc: 'none' },
+      priya: { name: 'Priya', bg: '#d6f5ff', hair: '#1d1829', hairHi: '#453b5e', skin: '#b9774d', shirt: '#c45fe8', accent: '#7ce8b3', style: 'long', acc: 'glasses' },
+      dave:  { name: 'Dave',  bg: '#e2ddff', hair: '#524942', hairHi: '#7a6f66', skin: '#f2c3a4', shirt: '#2f5fd0', accent: '#ffcf56', style: 'fluffy', acc: 'lanyard' }
     };
 
-    function portrait(n) {
-      const [hair, skin, shirt] = people[n];
-      return `<div class="person"><svg viewBox="0 0 120 150">
-        <rect x="3" y="3" width="114" height="144" rx="18" fill="#f3d9ef"/>
-        <path d="M25 80Q10 12 60 12Q110 12 95 90Z" fill="${hair}"/>
-        <path d="M13 145Q15 100 60 96Q105 100 107 145" fill="${shirt}"/>
-        <rect x="51" y="77" width="18" height="28" rx="8" fill="${skin}"/>
-        <ellipse cx="60" cy="57" rx="32" ry="38" fill="${skin}"/>
-        <path d="M27 49Q20 12 62 17Q96 16 94 48Q68 40 58 27Q45 45 27 49" fill="${hair}"/>
-        <circle cx="47" cy="57" r="3"/><circle cx="73" cy="57" r="3"/>
-        <path d="M51 74Q60 81 69 74" fill="none" stroke="#a84c66" stroke-width="2"/>
-      </svg><b>${n}</b></div>`;
+    function charSVG(id, mood = 'happy', talking = false, small = false) {
+      const c = CHARS[id];
+      const backHair =
+        c.style === 'long'
+          ? `<path d="M26 56 Q22 118 32 134 L108 134 Q118 118 114 56 Z" fill="${c.hair}" stroke="#241638" stroke-width="3"/>`
+          : c.style === 'bun'
+            ? `<circle cx="32" cy="40" r="15" fill="${c.hair}" stroke="#241638" stroke-width="3"/><circle cx="108" cy="40" r="15" fill="${c.hair}" stroke="#241638" stroke-width="3"/><path d="M30 62 Q28 106 38 116 L102 116 Q112 106 110 62 Z" fill="${c.hair}" stroke="#241638" stroke-width="3"/>`
+            : c.style === 'bob'
+              ? `<path d="M26 58 Q22 102 38 108 L102 108 Q118 102 114 58 Z" fill="${c.hair}" stroke="#241638" stroke-width="3"/>`
+              : '';
+
+      const frontHair =
+        c.style === 'spiky'
+          ? `<path d="M33 62 Q30 28 52 24 L58 14 L70 25 L86 15 L92 27 Q110 34 107 62 Q94 46 80 48 Q68 38 56 48 Q43 44 33 62 Z" fill="${c.hair}" stroke="#241638" stroke-width="3"/>`
+          : c.style === 'cap'
+            ? `<path d="M34 58 Q36 22 70 22 Q104 22 106 58 Z" fill="${c.shirt}" stroke="#241638" stroke-width="3"/><path d="M30 55 Q70 43 116 55 Q114 64 98 62 Q70 53 34 60 Z" fill="${c.accent}" stroke="#241638" stroke-width="3"/>`
+            : `<path d="M33 64 Q30 24 70 22 Q110 24 107 64 Q93 46 78 44 Q70 36 59 48 Q46 47 33 64 Z" fill="${c.hair}" stroke="#241638" stroke-width="3"/><path d="M48 35 Q68 29 88 36" fill="none" stroke="${c.hairHi}" stroke-width="4" stroke-linecap="round"/>`;
+
+      const brows =
+        mood === 'worried' || mood === 'shocked'
+          ? `<path d="M46 56 Q53 52 59 55" fill="none" stroke="#241638" stroke-width="3" stroke-linecap="round"/><path d="M81 55 Q87 52 94 56" fill="none" stroke="#241638" stroke-width="3" stroke-linecap="round"/>`
+          : mood === 'smug'
+            ? `<path d="M46 54 L60 57" stroke="#241638" stroke-width="3" stroke-linecap="round"/><path d="M80 57 L94 52" stroke="#241638" stroke-width="3" stroke-linecap="round"/>`
+            : `<path d="M47 54 Q53 50 59 53" fill="none" stroke="#241638" stroke-width="3" stroke-linecap="round"/><path d="M81 53 Q87 50 93 54" fill="none" stroke="#241638" stroke-width="3" stroke-linecap="round"/>`;
+
+      const mouth =
+        mood === 'shocked'
+          ? `<ellipse class="char-mouth" cx="70" cy="85" rx="6" ry="8" fill="#8f294d" stroke="#241638" stroke-width="2.5"/>`
+          : mood === 'worried'
+            ? `<path class="char-mouth" d="M62 87 Q70 81 78 87" fill="none" stroke="#241638" stroke-width="3" stroke-linecap="round"/>`
+            : mood === 'smug'
+              ? `<path class="char-mouth" d="M61 84 Q72 88 80 80" fill="none" stroke="#241638" stroke-width="3" stroke-linecap="round"/>`
+              : mood === 'excited'
+                ? `<path class="char-mouth" d="M58 80 Q70 96 82 80 Z" fill="#ff6b8b" stroke="#241638" stroke-width="2.5"/>`
+                : `<path class="char-mouth" d="M60 82 Q70 91 80 82" fill="none" stroke="#241638" stroke-width="3" stroke-linecap="round"/>`;
+
+      const acc =
+        c.acc === 'headphones'
+          ? `<path d="M27 68 Q27 16 70 16 Q113 16 113 68" fill="none" stroke="#241638" stroke-width="6"/><rect x="20" y="58" width="12" height="24" rx="6" fill="#ffcf56" stroke="#241638" stroke-width="3"/><rect x="108" y="58" width="12" height="24" rx="6" fill="#ffcf56" stroke="#241638" stroke-width="3"/>`
+          : c.acc === 'glasses'
+            ? `<rect x="42" y="60" width="22" height="15" rx="5" fill="rgba(255,255,255,0.35)" stroke="#241638" stroke-width="3"/><rect x="76" y="60" width="22" height="15" rx="5" fill="rgba(255,255,255,0.35)" stroke="#241638" stroke-width="3"/><line x1="64" y1="67" x2="76" y2="67" stroke="#241638" stroke-width="3"/>`
+            : c.acc === 'tiara'
+              ? `<path d="M48 28 L55 14 L64 23 L70 10 L76 23 L85 14 L92 28 Z" fill="#ffcf56" stroke="#241638" stroke-width="2.5"/>`
+              : c.acc === 'starclip'
+                ? `<polygon points="94,35 96,41 102,41 97,45 99,51 94,47 89,51 91,45 86,41 92,41" fill="#ffcf56" stroke="#241638" stroke-width="2"/>`
+                : c.acc === 'lanyard'
+                  ? `<path d="M56 108 L70 132 L84 108" fill="none" stroke="#ffcf56" stroke-width="4"/><rect x="63" y="128" width="14" height="10" rx="2" fill="#fff" stroke="#241638" stroke-width="2"/>`
+                  : '';
+
+      const spark = mood === 'excited' || mood === 'shocked'
+        ? `<text class="char-sparkle" x="112" y="28" font-size="20">${mood === 'excited' ? '✨' : '❗'}</text>`
+        : '';
+
+      return `
+        <div class="char-wrap ${talking ? 'char-talking' : ''} ${small ? 'small' : ''}">
+          <svg class="char-svg" viewBox="0 0 140 148" aria-label="${c.name}">
+            <circle cx="70" cy="78" r="58" fill="${c.bg}" stroke="#241638" stroke-width="3.5"/>
+            <g class="char-body">
+              ${backHair}
+              <path d="M30 138 Q34 104 70 102 Q106 104 110 138 Z" fill="${c.shirt}" stroke="#241638" stroke-width="3"/>
+              <path d="M56 104 Q70 116 84 104" fill="none" stroke="${c.accent}" stroke-width="4" stroke-linecap="round"/>
+              <rect x="61" y="90" width="18" height="18" rx="7" fill="${c.skin}" stroke="#241638" stroke-width="3"/>
+              <ellipse cx="70" cy="67" rx="34" ry="35" fill="${c.skin}" stroke="#241638" stroke-width="3"/>
+              <ellipse cx="46" cy="76" rx="6" ry="3.5" fill="#ff7ca8" opacity="0.45"/>
+              <ellipse cx="94" cy="76" rx="6" ry="3.5" fill="#ff7ca8" opacity="0.45"/>
+              ${brows}
+              <g class="char-eyes">
+                <circle cx="53" cy="67" r="5.5" fill="#241638"/>
+                <circle cx="87" cy="67" r="5.5" fill="#241638"/>
+                <circle cx="51" cy="65" r="2" fill="#fff"/>
+                <circle cx="85" cy="65" r="2" fill="#fff"/>
+              </g>
+              ${mouth}
+              ${frontHair}
+              ${acc}
+            </g>
+            ${spark}
+          </svg>
+          <span class="char-tag">${c.name}</span>
+        </div>
+      `;
     }
 
-    const routes = [
+    // --- 3 Playable Millennial Storylines ---
+    const STORIES = [
       {
-        name: 'Pink hairbrush', icon: '🪮', owner: 'Madison',
-        q: 'The handle is engraved M. Who owns it?',
-        opts: ['Madison', 'Chloe', 'Ryan'], answer: 0, first: 3,
-        why: "Madison's locker tag reads 3. That is clue one.",
-        room: 'School hallway', target: 'rehearsal notebook', where: 'on the bench',
-        note: 'Seven dance moves are listed. Two are crossed out.',
-        question: 'How many moves remain?', second: 5, third: 4,
-        final: 'The rehearsal card lists six spotlights; two are broken. How many work?'
-      },
-      {
-        name: 'Flip phone', icon: '📱', owner: 'Ryan',
-        q: 'The inbox says "Ryan: meet at the gym". Where should Ashley go?',
-        opts: ['Library', 'Gym', 'Cafeteria'], answer: 1, first: 2,
-        why: "Ryan's message specifies gym door 2. That is clue one.",
-        room: 'Gymnasium', target: 'practice clipboard', where: 'on the bench',
-        note: 'Eight practice rounds are planned; three are cancelled.',
-        question: 'How many rounds remain?', second: 5, third: 3,
-        final: 'Five speakers are available, but two are unplugged. How many work?'
-      },
-      {
-        name: 'Friendship bracelet', icon: '📿', owner: 'Maya',
-        q: "The bracelet has Maya's name on it. Who should Ashley ask?",
-        opts: ['Josh', 'Madison', 'Maya'], answer: 2, first: 4,
-        why: 'Maya tells Ashley to check table 4. That is clue one.',
-        room: 'Cafeteria', target: 'decorations checklist', where: 'on the bench',
-        note: 'Nine ribbons were ordered; four are missing.',
-        question: 'How many ribbons are left?', second: 5, third: 2,
-        final: 'Four friends volunteered; two have left. How many remain?'
-      },
-      {
-        name: 'Lip gloss', icon: '💄', owner: 'Brittany',
-        q: 'The label says Brittany, dressing room. Where does it belong?',
-        opts: ['Dressing room', 'Gym', 'Library'], answer: 0, first: 6,
-        why: "Brittany's makeup station is numbered 6. That is clue one.",
-        room: 'Dressing room', target: 'makeup schedule', where: 'on the bench',
-        note: 'Ten appointments are booked; six are complete.',
-        question: 'How many appointments remain?', second: 4, third: 3,
-        final: 'Seven mirrors are installed; four are covered. How many are usable?'
-      },
-      {
-        name: 'Prom invitation', icon: '💌', owner: 'Chloe',
-        q: 'The invitation says "Auditorium, backstage entrance". Where next?',
-        opts: ['Cafeteria', 'Auditorium', 'Gym'], answer: 1, first: 5,
-        why: 'The invitation assigns backstage pass 5. That is clue one.',
-        room: 'Auditorium', target: 'lighting plan', where: 'on the bench',
-        note: 'Twelve lights are planned; seven are already installed.',
-        question: 'How many still need installing?', second: 5, third: 4,
-        final: 'Six stage cues are planned; two are cancelled. How many remain?'
-      }
-    ];
-
-    function show(s) {
-      app.innerHTML = s + '<footer>Millennial Nostalgia · Private prototype · All rights reserved</footer>';
-    }
-
-    function hud() {
-      return `<div class="hud"><span>Clues: ${clues.join(' · ') || 'None yet'}</span><span>Wrong guesses: ${mistakes}</span></div>`;
-    }
-
-    function home() {
-      clearTimeout(timer);
-      show(`
-        <small>★ REWIND TO THE 2000s ★</small>
-        <h1>Millennial Nostalgia</h1>
-        <p>Relive the memories, solve the mysteries.</p>
-        <button onclick="intro(0)">🎬 Teenage Drama</button>
-        <button disabled>Internet Friendships · coming soon</button>
-        <button disabled>After-School Computer Time · coming soon</button>
-        <button disabled>Music and Style · coming soon</button>
-      `);
-    }
-
-    const introPages = [
-      ['Meet Ashley', ['Ashley'], 'It is 2007. Ashley is a high-school senior with one big dream: prom queen, a dance with Ryan, and a performing arts scholarship.'],
-      ['Her best friends', ['Maya', 'Josh'], "Maya knows every school secret. Josh always has Ashley's back."],
-      ['The popular clique', ['Madison', 'Brittany', 'Chloe'], 'Madison wants the crown. Brittany and Chloe are her closest allies.'],
-      ['The crush', ['Ryan'], 'Ryan is the popular guy Ashley has liked all year. Tonight could change everything.'],
-      ['Prom night panic', ['Ashley', 'Maya', 'Josh'], 'The rehearsal plan has gone missing. Follow three connected clues to reconstruct the performance, then prove yourself on the dance floor.']
-    ];
-
-    function intro(i) {
-      clearTimeout(timer);
-      const p = introPages[i];
-      show(`
-        <small>2007 · FRIDAY · ${i + 1}/5</small>
-        <h1>${p[0]}</h1>
-        <div class="cast">${p[1].map(portrait).join('')}</div>
-        <p>${p[2]}</p>
-        <button onclick="${i === 4 ? 'wheel()' : 'intro(' + (i + 1) + ')'}">${i === 4 ? 'Start adventure' : 'Next →'}</button>
-      `);
-    }
-
-    function wheel() {
-      clues = []; mistakes = 0; locked = false;
-      const wedges = routes.map((r, i) => {
-        const a = (i * 72 - 126) * Math.PI / 180;
-        const b = a + 72 * Math.PI / 180;
-        const m = (a + b) / 2;
-        return `<path d="M160 160 L${160 + 155 * Math.cos(a)} ${160 + 155 * Math.sin(a)} A155 155 0 0 1 ${160 + 155 * Math.cos(b)} ${160 + 155 * Math.sin(b)}Z" fill="${['#f5a6cc','#ffe096','#9ad9cf','#c6b0f4','#f8b99e'][i]}" stroke="#38234e"/>
-          <text x="${160 + 100 * Math.cos(m)}" y="${168 + 100 * Math.sin(m)}" text-anchor="middle" font-size="30">${r.icon}</text>`;
-      }).join('');
-      show(`
-        <small>CHALLENGE 1 / 3</small>
-        <h1>Spin for your first clue</h1>
-        <p>Five objects, five different investigations. Spin to discover which trail Ashley follows.</p>
-        <div class="pointer">▼</div>
-        <div class="wheel" id="wheel"><svg viewBox="0 0 320 320">${wedges}<circle cx="160" cy="160" r="27" fill="#fff9ed" stroke="#38234e"/><text x="160" y="168" text-anchor="middle">★</text></svg></div>
-        <button id="spin" onclick="spin()">Spin!</button>
-        <p>${routes.map(r => r.icon + ' ' + r.name).join(' · ')}</p>
-      `);
-    }
-
-    function spin() {
-      if (locked) return;
-      locked = true;
-      const i = Math.floor(Math.random() * 5);
-      route = routes[i];
-      document.querySelector('#spin').disabled = true;
-      document.querySelector('#wheel').style.transform = `rotate(${1440 - i * 72}deg)`;
-      timer = setTimeout(puzzle, 2700);
-    }
-
-    function puzzle() {
-      show(`
-        <small>CHALLENGE 1 / 3</small>
-        <h1>${route.icon} ${route.name}</h1>
-        <div class="cast">${portrait('Ashley')}</div>
-        <p>${route.q}</p>
-        ${route.opts.map((o, i) => `<button onclick="answer(${i})">${o}</button>`).join('')}
-        <p class="hint" id="hint"></p>
-      `);
-    }
-
-    function answer(i) {
-      if (i !== route.answer) {
-        mistakes++;
-        document.querySelector('#hint').textContent = 'Look at the inscription or message again.';
-        return;
-      }
-      clues = [route.first];
-      show(`<h1>Clue one: ${route.first}</h1><p>${route.why}</p><button onclick="scene()">Go to the ${route.room}</button>`);
-    }
-
-    function scene() {
-      const lockers = Array.from({ length: 7 }, (_, i) => `
-        <g><rect x="${15 + i * 55}" y="65" width="49" height="154" rx="3" fill="#7899a9" stroke="#40576c"/>
-        <path d="M${23 + i * 55} 80h30m-30 5h30m-30 5h30" stroke="#40576c"/>
-        <rect x="${49 + i * 55}" y="139" width="5" height="17" fill="#e7d9b7"/></g>`).join('');
-
-      const decor =
-        route.room === 'School hallway' ? lockers :
-        route.room === 'Gymnasium' ? '<rect x="30" y="70" width="320" height="130" fill="#bd8b5b"/><path d="M190 70v130M30 135h320" stroke="#fff"/><circle cx="190" cy="135" r="35" fill="none" stroke="white"/>' :
-        route.room === 'Auditorium' ? '<path d="M0 35H420V210H0Z" fill="#793b68"/><path d="M30 35L90 210H0V35M390 35L330 210H420V35" fill="#a54f76"/><rect x="90" y="170" width="240" height="40" fill="#b98b66"/>' :
-        route.room === 'Dressing room' ? '<rect x="25" y="60" width="365" height="110" fill="#b8d4df" stroke="#8d674d" stroke-width="10"/><path d="M45 70l65 85m100-85l65 85" stroke="white" stroke-width="5"/>' :
-        '<rect x="20" y="65" width="380" height="95" fill="#a8c9d5"/><path d="M110 65v95m100-95v95m100-95v95" stroke="#fff" stroke-width="5"/><rect x="40" y="170" width="340" height="25" fill="#a67c62"/>';
-
-      show(`
-        <small>CHALLENGE 2 / 3</small>
-        <h1>Search the ${route.room}</h1>
-        ${hud()}
-        <p>Find the ${route.target}. Ashley remembers it was left ${route.where}. Tap objects to inspect them.</p>
-        <div class="stage"><svg viewBox="0 0 420 310">
-          <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f9e3c7"/><stop offset="1" stop-color="#d5b6b1"/></linearGradient></defs>
-          <rect width="420" height="310" fill="url(#wall)"/>
-          <path d="M0 210H420V310H0Z" fill="#c7a6aa"/>
-          <path d="M0 245H420M0 280H420M210 210L150 310M90 210L0 310M330 210L420 310" stroke="#ae8c96"/>
-          ${decor}
-          <g class="hot" tabindex="0" role="button" aria-label="Prom poster" onclick="miss()" onkeydown="if(event.key==='Enter')miss()">
-            <rect x="337" y="35" width="70" height="55" fill="#f5a6cc" stroke="#71486c"/>
-            <text x="372" y="57" text-anchor="middle" font-size="12">PROM</text>
-            <text x="372" y="74" text-anchor="middle" font-size="12">2007</text>
-          </g>
-          <g class="hot" tabindex="0" role="button" aria-label="Backpack" onclick="miss()" onkeydown="if(event.key==='Enter')miss()">
-            <rect x="35" y="218" width="42" height="51" rx="13" fill="#8066a8"/>
-            <rect x="42" y="244" width="28" height="17" rx="5" fill="#ad94d0"/>
-          </g>
-          <path d="M135 237v40m140-40v40" stroke="#59464b" stroke-width="8"/>
-          <rect x="120" y="225" width="170" height="15" rx="4" fill="#a97855"/>
-          <g class="hot" tabindex="0" role="button" aria-label="Inspect ${route.target}" onclick="found()" onkeydown="if(event.key==='Enter')found()">
-            <path d="M190 216l43-5 12 15-45 6Z" fill="#fff2bd" stroke="#6b5267"/>
-            <path d="M201 219l25-3m-22 7l25-3" stroke="#8c7891"/>
-          </g>
-          <g class="hot" tabindex="0" role="button" aria-label="Water bottle" onclick="miss()" onkeydown="if(event.key==='Enter')miss()">
-            <rect x="260" y="199" width="12" height="26" rx="4" fill="#77c7d5"/>
-            <rect x="263" y="194" width="6" height="6" fill="#eee"/>
-          </g>
-          <g>
-            <circle cx="325" cy="140" r="16" fill="#b87d58"/>
-            <path d="M306 140q0-30 36-20l3 20" fill="#34252d"/>
-            <path d="M307 160h36l8 57h-52Z" fill="#e7b75f"/>
-            <path d="M314 217v45m22-45v45" stroke="#4c4b68" stroke-width="9"/>
-          </g>
-        </svg></div>
-        <p id="hint" class="hint"></p>
-      `);
-    }
-
-    function miss() {
-      document.querySelector('#hint').textContent = 'Not the rehearsal document. Keep looking.';
-    }
-
-    function found() {
-      show(`
-        <h1>Found: ${route.target}</h1>
-        ${hud()}
-        <div class="note">${route.note}</div>
-        <p>${route.question}</p>
-        <input id="num" type="number" min="0">
-        <button onclick="number(2)">Submit</button>
-        <p id="hint"></p>
-      `);
-    }
-
-    function number(n) {
-      const expected = n === 2 ? route.second : route.third;
-      const v = document.querySelector('#num').value;
-      if (v === '' || Number(v) !== expected) {
-        mistakes++;
-        document.querySelector('#hint').textContent = 'Check the numbers and try again.';
-        return;
-      }
-      clues.push(expected);
-      if (n === 2) {
-        show(`<h1>Clue two: ${expected}</h1>${hud()}<p>The document directs Ashley to the backstage equipment check. One last clue will complete the rehearsal plan.</p><button onclick="third()">Go backstage</button>`);
-      } else {
-        show(`<h1>Clue three: ${expected}</h1>${hud()}<p>The three numbers identify the rehearsal sections. Together they tell Ashley how many beats to practise: ${clues.join(' + ')}.</p><button onclick="dance()">Start dance rehearsal</button>`);
-      }
-    }
-
-    function third() {
-      show(`
-        <small>CHALLENGE 3 / 3</small>
-        <h1>Backstage equipment check</h1>
-        ${hud()}
-        <div class="cast">${portrait('Josh')}${portrait('Ashley')}</div>
-        <div class="note">${route.final}</div>
-        <input id="num" type="number" min="0">
-        <button onclick="number(3)">Submit</button>
-        <p id="hint"></p>
-      `);
-    }
-
-    function dance() {
-      score = 0; step = 0;
-      sequence = Array.from({ length: clues.reduce((a, b) => a + b, 0) }, () => Math.floor(Math.random() * 4));
-      beat();
-    }
-
-    const arrows = ['←', '↑', '↓', '→'];
-
-    function beat() {
-      if (step >= sequence.length) { ending(); return; }
-      locked = false;
-      show(`
-        <small>PROM PERFORMANCE · BEAT ${step + 1}/${sequence.length}</small>
-        <h1>Dance with the rhythm!</h1>
-        <p>Tap the matching arrow before the beat expires. Score ${score}/${sequence.length}</p>
-        <div class="cast">${portrait('Ashley')}${portrait('Ryan')}</div>
-        <div class="beat">${arrows[sequence[step]]}</div>
-        <div style="text-align:center">${arrows.map((a, i) => `<button onclick="hit(${i})">${a}</button>`).join('')}</div>
-      `);
-      timer = setTimeout(() => hit(-1), 1800);
-    }
-
-    function hit(i) {
-      if (locked) return;
-      locked = true;
-      clearTimeout(timer);
-      if (i === sequence[step]) score++;
-      step++;
-      beat();
-    }
-
-    document.addEventListener('keydown', e => {
-      if (document.querySelector('.beat')) {
-        const i = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'].indexOf(e.key);
-        if (i >= 0) { e.preventDefault(); hit(i); }
-      }
-    });
-
-    function ending() {
-      clearTimeout(timer);
-      const ratio = score / sequence.length;
-      const n = ratio >= 0.8 && mistakes <= 2 ? 0 : ratio >= 0.5 ? 1 : 2;
-      const ends = [
-        ["Ashley's dream night", ['Ashley', 'Ryan'], 'Ashley is crowned prom queen, dances with Ryan and earns the performing arts scholarship.'],
-        ['Madison steals the spotlight', ['Madison', 'Ryan'], "Madison wins the crown, dances with Ryan and receives the scholarship. Ashley's friends remind her that one night does not define her."],
-        ['Prom night disaster', ['Ashley', 'Ryan'], 'Ashley wins the crown, but trips during the dance. "Oh my God, you are so clumsy," Ryan says. The scouts choose not to award her the scholarship. Maya and Josh help her up.']
-      ];
-      const p = ends[n];
-      show(`
-        <small>ENDING ${n + 1} / 3 · ${score}/${sequence.length} BEATS</small>
-        <h1>${p[0]}</h1>
-        <div class="cast">${p[1].map(portrait).join('')}</div>
-        <p>${p[2]}</p>
-        <button onclick="intro(0)">Replay adventure</button>
-        <button onclick="home()">Home</button>
-      `);
-    }
-
-    home();
-  </script>
-</body>
-</html>
+        id: 'prom',
+        year: '2006 · High School',
+        title: 'Prom Night Mixtape',
+        hook: 'The legendary burned prom CD vanished 1 hour before doors open—and rival Chloe is ready to hijack the DJ booth with polka.',
+        hero: 'maya',
+        sidekick: 'toby',
+        rival: 'chloe',
+        intro: [
+          {
+            cast: [['maya', 'shocked', true], ['toby', 'worried', false]],
+            speaker: 'Maya',
+            text: 'STOP EVERYTHING! The burned CD for tonight’s prom just vanished from the AV cart—and doors open in 45 minutes!'
+          },
+          {
+            cast: [['chloe', 'smug', true], ['maya', 'worried', false]],
+            speaker: 'Chloe',
+            text: 'Oops, did your little “Ultimate 2006 Jams” mix disappear? Don’t worry, I brought my uncle’s accordion polka CD as backup.'
+          },
+          {
+            cast: [['toby', 'excited', true], ['maya', 'happy', false]],
+            speaker: 'Toby',
+            text: 'Not on my watch! I hid an emergency MP3 backup inside the DJ Arcade Cabinet—locked behind a 2-digit score code. Spin our nostalgia wheel for Clue #1, search the media room for Clue #2, and beat the score!',
+            choices: [
+              '🔥 “We are saving prom tonight!”',
+              '💿 “Nobody plays polka on my dance floor.”'
+            ]
+          }
+        ],
+        wheelPrompt: 'Spin the 2006 Prom Wheel! Whatever it lands on triggers a trivia check to unlock Clue #1.',
+        wheelItems: [
+          {
+            icon: '💿', name: 'Burned CD-R', clue1: 6,
+            q: 'In 2006, a standard blank CD-R held about how many minutes of audio?',
+            opts: ['40 minutes', '80 minutes', '180 minutes'], ans: 1,
+            reveal: 'Classic 80-minute mixtape math! Toby’s Sharpie note on Track 6 gives you Clue #1: 6.'
+          },
+          {
+            icon: '📱', name: 'Flip Phone', clue1: 7,
+            q: 'Before smartphones, what was the clever predictive-typing mode

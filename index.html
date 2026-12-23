@@ -5,120 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Millennial Nostalgia</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #f9d9ed;
-      font: 18px system-ui;
-      color: #38234e;
-    }
-
-    main {
-      max-width: 650px;
-      margin: 20px auto;
-      padding: 24px;
-      background: #fff9ed;
-      border: 3px solid #38234e;
-      border-radius: 24px;
-      box-shadow: 7px 7px #a98bc9;
-    }
-
-    h1 {
-      font-size: 36px;
-      line-height: 1;
-    }
-
-    small {
-      font-weight: bold;
-      color: #76548e;
-    }
-
-    button {
-      font: inherit;
-      font-weight: bold;
-      background: #e4d6ff;
-      border: 2px solid #38234e;
-      border-radius: 12px;
-      padding: 12px;
-      margin: 5px;
-      cursor: pointer;
-      box-shadow: 2px 3px #38234e;
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-
-    #wheel {
-      width: 190px;
-      height: 190px;
-      border: 5px solid #38234e;
-      border-radius: 50%;
-      margin: 20px auto;
-      background: conic-gradient(
-        #ff9acb 0 25%,
-        #ffe18a 25% 50%,
-        #a5dfd6 50% 75%,
-        #bda8ff 75%
-      );
-      display: grid;
-      place-items: center;
-      transition: transform 1.2s;
-    }
-
-    #wheel b {
-      background: white;
-      border-radius: 50%;
-      padding: 20px;
-    }
-
-    svg {
-      width: 100%;
-      height: auto;
-    }
-
-    footer {
-      font-size: 12px;
-      margin-top: 25px;
-    }
-
-    canvas {
-      width: 100%;
-      max-width: 420px;
-      background: #e9ddff;
-      border: 2px solid;
-      display: block;
-      margin: auto;
-      touch-action: none;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f9d9ed; font: 18px system-ui, sans-serif; color: #38234e; }
+    main { max-width: 650px; margin: 20px auto; padding: 24px; background: #fff9ed; border: 3px solid #38234e; border-radius: 24px; box-shadow: 7px 7px #a98bc9; }
+    h1 { font-size: 36px; line-height: 1; }
+    small { font-weight: bold; color: #76548e; }
+    button { font: inherit; font-weight: bold; background: #e4d6ff; border: 2px solid #38234e; border-radius: 12px; padding: 12px; margin: 5px; cursor: pointer; box-shadow: 2px 3px #38234e; color: #38234e; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    #wheel { width: 190px; height: 190px; border: 5px solid #38234e; border-radius: 50%; margin: 20px auto; background: conic-gradient(#ff9acb 0 25%, #ffe18a 25% 50%, #a5dfd6 50% 75%, #bda8ff 75%); display: grid; place-items: center; transition: transform 1.2s; }
+    #wheel b { background: white; border-radius: 50%; padding: 20px; }
+    svg { width: 100%; height: auto; }
+    footer { font-size: 12px; margin-top: 25px; }
+    canvas { width: 100%; max-width: 420px; background: #e9ddff; border: 2px solid #38234e; display: block; margin: auto; touch-action: none; }
   </style>
 </head>
 <body>
   <main id="app"></main>
-
   <script>
-    const app = document.querySelector('#app');
     let item = 0, a = 0, b = 0, target = 0, score = 0, lives = 3, timer = null;
+    let x = 1, fall = [], tick = 0;
 
     const objects = ['Yearbook', 'Hall pass', 'Folded note', 'Disc case'];
     const puzzles = [
       ['Which year is printed on the 2007 yearbook?', ['2005', '2007', '2009'], 1],
       ['Room 12 is after room 11. Which room comes next?', ['12', '13', '14'], 1],
-      ['The note says “meet after 3”. Which time fits?', ['2:30', '3:30', '1:30'], 1],
+      ['The note says "meet after 3". Which time fits?', ['2:30', '3:30', '1:30'], 1],
       ['Which device reads a CD?', ['Scanner', 'Disc drive', 'Printer'], 1]
     ];
 
     function show(s) {
-      app.innerHTML =
+      document.querySelector('#app').innerHTML =
         s + '<footer>Millennial Nostalgia · Private prototype · All rights reserved</footer>';
     }
 
     function home() {
       clearInterval(timer);
+      timer = null;
       show(`
         <small>★ REWIND TO THE 2000s ★</small>
         <h1>Millennial Nostalgia</h1>
@@ -152,15 +74,12 @@
     function spin() {
       item = Math.floor(Math.random() * 4);
       document.querySelector('#spin').disabled = true;
-      document.querySelector('#wheel').style.transform =
-        `rotate(${1440 + 315 - item * 90}deg)`;
-
+      document.querySelector('#wheel').style.transform = `rotate(${1440 + 315 - item * 90}deg)`;
       setTimeout(() => {
-        let p = puzzles[item];
+        const p = puzzles[item];
         show(
-          `<small>YOU FOUND: ${objects[item]}</small>
-          <h1>${p[0]}</h1>` +
-          p[1].map((x, i) => `<button onclick="answer(${i})">${x}</button>`).join('') +
+          `<small>YOU FOUND: ${objects[item]}</small><h1>${p[0]}</h1>` +
+          p[1].map((opt, i) => `<button onclick="answer(${i})">${opt}</button>`).join('') +
           '<p id="hint"></p>'
         );
       }, 1250);
@@ -231,15 +150,8 @@
       else document.querySelector('#hint').textContent = 'Try adding the two clues again.';
     }
 
-    let x = 1, fall = [], tick = 0;
-
     function arcade() {
-      score = 0;
-      lives = 3;
-      x = 1;
-      fall = [];
-      tick = 0;
-
+      score = 0; lives = 3; x = 1; fall = []; tick = 0;
       show(`
         <small>CHALLENGE 3 / 3</small>
         <h1>Adulting Simulator</h1>
@@ -250,7 +162,7 @@
         <button onclick="move(1)">▶</button>
         <button onclick="finish()">End run</button>
       `);
-
+      clearInterval(timer);
       timer = setInterval(frame, 50);
       frame();
     }
@@ -267,17 +179,56 @@
     });
 
     function frame() {
-      let c = document.querySelector('#game');
+      const c = document.querySelector('#game');
       if (!c) return;
-      let g = c.getContext('2d');
-
+      const g = c.getContext('2d');
       g.clearRect(0, 0, 300, 300);
       g.strokeStyle = '#c2acd9';
       [100, 200].forEach(n => {
-        g.beginPath();
-        g.moveTo(n, 0);
-        g.lineTo(n, 300);
-        g.stroke();
+        g.beginPath(); g.moveTo(n, 0); g.lineTo(n, 300); g.stroke();
       });
+      if (tick++ % 12 === 0) {
+        fall.push({ x: Math.floor(Math.random() * 3), y: 0, good: Math.random() < 0.7 });
+      }
+      g.font = '28px sans-serif';
+      for (const f of fall) {
+        f.y += 5;
+        g.fillText(f.good ? '🍕' : '🧾', f.x * 100 + 35, f.y);
+        if (f.y >= 270 && !f.done) {
+          f.done = true;
+          if (f.x === x) { if (f.good) score++; else lives--; }
+        }
+      }
+      fall = fall.filter(f => f.y < 300);
+      g.fillText('🕹️', x * 100 + 35, 290);
+      document.querySelector('#stats').textContent = `Score ${score} · Lives ${lives}`;
+      if (lives <= 0 || score >= target) finish();
+    }
 
-      if (tick++
+    function finish() {
+      clearInterval(timer);
+      timer = null;
+      const n = score >= target ? 0 : score >= target * 0.7 ? 1 : score >= target * 0.3 ? 2 : 3;
+      const ends = [
+        ['Standing ovation', 'The backup plays perfectly. The whole gym cheers your name.'],
+        ['Cult classic', 'The footage glitches, but your improvised edit becomes the funniest moment of prom.'],
+        ['Best friends forever', 'Your friends rescue the screening with a handmade slideshow.'],
+        ['Prom night disaster', 'The screen goes blank. You have one legendary story to tell at the reunion.']
+      ];
+      show(`
+        <small>ENDING UNLOCKED · ${score}/${target}</small>
+        <h1>${ends[n][0]}</h1>
+        <p>${ends[n][1]}</p>
+        <button onclick="intro()">Replay adventure</button>
+        <button onclick="home()">Home</button>
+      `);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', home);
+    } else {
+      home();
+    }
+  </script>
+</body>
+</html>

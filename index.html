@@ -2,186 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Prom Night Panic</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: linear-gradient(135deg, #fbd3e9, #b8a8ed);
-      font: 17px system-ui, sans-serif;
-      color: #38234e;
-      min-height: 100vh;
-    }
-
-    main {
-      max-width: 800px;
-      margin: 24px auto;
-      background: #fff9ed;
-      border: 3px solid #38234e;
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 7px 7px #9278ba;
-    }
-
-    button {
-      font: inherit;
-      font-weight: bold;
-      color: inherit;
-      background: #e4d6ff;
-      border: 2px solid #38234e;
-      border-radius: 12px;
-      padding: 12px;
-      margin: 5px;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-    }
-
-    small {
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    h1 {
-      font-size: clamp(28px, 6vw, 48px);
-      margin: 12px 0;
-    }
-
-    .cast {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .person {
-      width: 130px;
-      text-align: center;
-      animation: enter 0.6s both;
-    }
-
-    .person svg {
-      width: 100%;
-      filter: drop-shadow(3px 4px 0 #d5b8df);
-    }
-
-    @keyframes enter {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    .stage {
-      position: relative;
-      max-width: 650px;
-      margin: auto;
-    }
-
-    .stage svg {
-      width: 100%;
-      display: block;
-    }
-
-    .hot {
-      cursor: pointer;
-      outline: none;
-    }
-
-    .hot:hover,
-    .hot:focus {
-      filter: brightness(1.2);
-    }
-
-    .wheel {
-      width: min(75vw, 320px);
-      margin: auto;
-      transition: transform 2.6s cubic-bezier(0.12, 0.75, 0.15, 1);
-    }
-
-    .wheel svg {
-      width: 100%;
-      display: block;
-    }
-
-    .pointer {
-      text-align: center;
-      font-size: 32px;
-      line-height: 1;
-    }
-
-    .note {
-      background: #fff0b9;
-      padding: 15px;
-      border-radius: 8px;
-      white-space: pre-line;
-    }
-
-    .hud {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 14px;
-    }
-
-    .hud span {
-      background: #f1e5fa;
-      padding: 7px;
-      border-radius: 8px;
-    }
-
-    .beat {
-      font-size: 65px;
-      text-align: center;
-      animation: enter 0.25s;
-    }
-
-    .hint {
-      min-height: 28px;
-    }
-
-    footer {
-      font-size: 12px;
-      margin-top: 24px;
-    }
-
-    input {
-      font: inherit;
-      width: 100px;
-      padding: 10px;
-    }
-
-    .spark {
-      animation: glow 1s alternate infinite;
-    }
-
-    @keyframes glow {
-      to {
-        opacity: 0.4;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(135deg,#fbd3e9,#b8a8ed);font:17px system-ui,sans-serif;color:#38234e;min-height:100vh}
+    main{max-width:800px;margin:24px auto;background:#fff9ed;border:3px solid #38234e;border-radius:24px;padding:22px;box-shadow:7px 7px #9278ba}
+    button{font:inherit;font-weight:bold;color:inherit;background:#e4d6ff;border:2px solid #38234e;border-radius:12px;padding:12px;margin:5px;cursor:pointer}
+    button:disabled{opacity:.5}
+    small{font-weight:bold;letter-spacing:2px}
+    h1{font-size:clamp(28px,6vw,48px);margin:12px 0}
+    .cast{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .person{width:130px;text-align:center;animation:enter .6s both}
+    .person svg{width:100%;filter:drop-shadow(3px 4px 0 #d5b8df)}
+    @keyframes enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .stage{position:relative;max-width:650px;margin:auto}
+    .stage svg{width:100%;display:block}
+    .hot{cursor:pointer;outline:none}
+    .hot:hover,.hot:focus{filter:brightness(1.2)}
+    .wheel{width:min(75vw,320px);margin:auto;transition:transform 2.6s cubic-bezier(.12,.75,.15,1)}
+    .wheel svg{width:100%;display:block}
+    .pointer{text-align:center;font-size:32px;line-height:1}
+    .note{background:#fff0b9;padding:15px;border-radius:8px;white-space:pre-line}
+    .hud{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+    .hud span{background:#f1e5fa;padding:7px;border-radius:8px}
+    .beat{font-size:65px;text-align:center;animation:enter .25s}
+    .hint{min-height:28px}
+    footer{font-size:12px;margin-top:24px}
+    input{font:inherit;width:100px;padding:10px}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <main id="app"></main>
-
+  <main id="app">Loading Prom Night Panic... (If you stay on this message, JavaScript is blocked here or the paste was cut off.)</main>
+  <script>
+    window.onerror = function (msg, url, line) {
+      document.querySelector('#app').innerHTML =
+        '<b>Script error (line ' + line + '):</b> ' + msg;
+    };
+  </script>
   <script>
     const app = document.querySelector('#app');
     let route, clues = [], mistakes = 0, step = 0, score = 0, sequence = [], timer, locked = false;
@@ -198,129 +57,77 @@
 
     function portrait(n) {
       const [hair, skin, shirt] = people[n];
-      return `
-        <div class="person">
-          <svg viewBox="0 0 120 150">
-            <rect x="3" y="3" width="114" height="144" rx="18" fill="#f3d9ef"/>
-            <path d="M25 80Q10 12 60 12Q110 12 95 90Z" fill="${hair}"/>
-            <path d="M13 145Q15 100 60 96Q105 100 107 145" fill="${shirt}"/>
-            <rect x="51" y="77" width="18" height="28" rx="8" fill="${skin}"/>
-            <ellipse cx="60" cy="57" rx="32" ry="38" fill="${skin}"/>
-            <path d="M27 49Q20 12 62 17Q96 16 94 48Q68 40 58 27Q45 45 27 49" fill="${hair}"/>
-            <circle cx="47" cy="57" r="3"/>
-            <circle cx="73" cy="57" r="3"/>
-            <path d="M51 74Q60 81 69 74" fill="none" stroke="#a84c66" stroke-width="2"/>
-          </svg>
-          <b>${n}</b>
-        </div>
-      `;
+      return `<div class="person"><svg viewBox="0 0 120 150">
+        <rect x="3" y="3" width="114" height="144" rx="18" fill="#f3d9ef"/>
+        <path d="M25 80Q10 12 60 12Q110 12 95 90Z" fill="${hair}"/>
+        <path d="M13 145Q15 100 60 96Q105 100 107 145" fill="${shirt}"/>
+        <rect x="51" y="77" width="18" height="28" rx="8" fill="${skin}"/>
+        <ellipse cx="60" cy="57" rx="32" ry="38" fill="${skin}"/>
+        <path d="M27 49Q20 12 62 17Q96 16 94 48Q68 40 58 27Q45 45 27 49" fill="${hair}"/>
+        <circle cx="47" cy="57" r="3"/><circle cx="73" cy="57" r="3"/>
+        <path d="M51 74Q60 81 69 74" fill="none" stroke="#a84c66" stroke-width="2"/>
+      </svg><b>${n}</b></div>`;
     }
 
     const routes = [
       {
-        name: 'Pink hairbrush',
-        icon: '🪮',
-        owner: 'Madison',
+        name: 'Pink hairbrush', icon: '🪮', owner: 'Madison',
         q: 'The handle is engraved M. Who owns it?',
-        opts: ['Madison', 'Chloe', 'Ryan'],
-        answer: 0,
-        first: 3,
-        why: 'Madison’s locker tag reads 3. That is clue one.',
-        room: 'School hallway',
-        target: 'rehearsal notebook',
-        where: 'on the bench',
+        opts: ['Madison', 'Chloe', 'Ryan'], answer: 0, first: 3,
+        why: "Madison's locker tag reads 3. That is clue one.",
+        room: 'School hallway', target: 'rehearsal notebook', where: 'on the bench',
         note: 'Seven dance moves are listed. Two are crossed out.',
-        question: 'How many moves remain?',
-        second: 5,
-        third: 4,
+        question: 'How many moves remain?', second: 5, third: 4,
         final: 'The rehearsal card lists six spotlights; two are broken. How many work?'
       },
       {
-        name: 'Flip phone',
-        icon: '📱',
-        owner: 'Ryan',
-        q: 'The inbox says “Ryan: meet at the gym”. Where should Ashley go?',
-        opts: ['Library', 'Gym', 'Cafeteria'],
-        answer: 1,
-        first: 2,
-        why: 'Ryan’s message specifies gym door 2. That is clue one.',
-        room: 'Gymnasium',
-        target: 'practice clipboard',
-        where: 'on the bench',
+        name: 'Flip phone', icon: '📱', owner: 'Ryan',
+        q: 'The inbox says "Ryan: meet at the gym". Where should Ashley go?',
+        opts: ['Library', 'Gym', 'Cafeteria'], answer: 1, first: 2,
+        why: "Ryan's message specifies gym door 2. That is clue one.",
+        room: 'Gymnasium', target: 'practice clipboard', where: 'on the bench',
         note: 'Eight practice rounds are planned; three are cancelled.',
-        question: 'How many rounds remain?',
-        second: 5,
-        third: 3,
+        question: 'How many rounds remain?', second: 5, third: 3,
         final: 'Five speakers are available, but two are unplugged. How many work?'
       },
       {
-        name: 'Friendship bracelet',
-        icon: '📿',
-        owner: 'Maya',
-        q: 'The bracelet has Maya’s name on it. Who should Ashley ask?',
-        opts: ['Josh', 'Madison', 'Maya'],
-        answer: 2,
-        first: 4,
+        name: 'Friendship bracelet', icon: '📿', owner: 'Maya',
+        q: "The bracelet has Maya's name on it. Who should Ashley ask?",
+        opts: ['Josh', 'Madison', 'Maya'], answer: 2, first: 4,
         why: 'Maya tells Ashley to check table 4. That is clue one.',
-        room: 'Cafeteria',
-        target: 'decorations checklist',
-        where: 'on the bench',
+        room: 'Cafeteria', target: 'decorations checklist', where: 'on the bench',
         note: 'Nine ribbons were ordered; four are missing.',
-        question: 'How many ribbons are left?',
-        second: 5,
-        third: 2,
+        question: 'How many ribbons are left?', second: 5, third: 2,
         final: 'Four friends volunteered; two have left. How many remain?'
       },
       {
-        name: 'Lip gloss',
-        icon: '💄',
-        owner: 'Brittany',
+        name: 'Lip gloss', icon: '💄', owner: 'Brittany',
         q: 'The label says Brittany, dressing room. Where does it belong?',
-        opts: ['Dressing room', 'Gym', 'Library'],
-        answer: 0,
-        first: 6,
-        why: 'Brittany’s makeup station is numbered 6. That is clue one.',
-        room: 'Dressing room',
-        target: 'makeup schedule',
-        where: 'on the bench',
+        opts: ['Dressing room', 'Gym', 'Library'], answer: 0, first: 6,
+        why: "Brittany's makeup station is numbered 6. That is clue one.",
+        room: 'Dressing room', target: 'makeup schedule', where: 'on the bench',
         note: 'Ten appointments are booked; six are complete.',
-        question: 'How many appointments remain?',
-        second: 4,
-        third: 3,
+        question: 'How many appointments remain?', second: 4, third: 3,
         final: 'Seven mirrors are installed; four are covered. How many are usable?'
       },
       {
-        name: 'Prom invitation',
-        icon: '💌',
-        owner: 'Chloe',
-        q: 'The invitation says “Auditorium, backstage entrance”. Where next?',
-        opts: ['Cafeteria', 'Auditorium', 'Gym'],
-        answer: 1,
-        first: 5,
+        name: 'Prom invitation', icon: '💌', owner: 'Chloe',
+        q: 'The invitation says "Auditorium, backstage entrance". Where next?',
+        opts: ['Cafeteria', 'Auditorium', 'Gym'], answer: 1, first: 5,
         why: 'The invitation assigns backstage pass 5. That is clue one.',
-        room: 'Auditorium',
-        target: 'lighting plan',
-        where: 'on the bench',
+        room: 'Auditorium', target: 'lighting plan', where: 'on the bench',
         note: 'Twelve lights are planned; seven are already installed.',
-        question: 'How many still need installing?',
-        second: 5,
-        third: 4,
+        question: 'How many still need installing?', second: 5, third: 4,
         final: 'Six stage cues are planned; two are cancelled. How many remain?'
       }
     ];
 
     function show(s) {
-      app.innerHTML =
-        s + '<footer>Millennial Nostalgia · Private prototype · All rights reserved</footer>';
+      app.innerHTML = s + '<footer>Millennial Nostalgia · Private prototype · All rights reserved</footer>';
     }
 
     function hud() {
-      return `
-        <div class="hud">
-          <span>Clues: ${clues.join(' · ') || 'None yet'}</span>
-          <span>Wrong guesses: ${mistakes}</span>
-        </div>
-      `;
+      return `<div class="hud"><span>Clues: ${clues.join(' · ') || 'None yet'}</span><span>Wrong guesses: ${mistakes}</span></div>`;
     }
 
     function home() {
@@ -337,31 +144,11 @@
     }
 
     const introPages = [
-      [
-        'Meet Ashley',
-        ['Ashley'],
-        'It is 2007. Ashley is a high-school senior with one big dream: prom queen, a dance with Ryan, and a performing arts scholarship.'
-      ],
-      [
-        'Her best friends',
-        ['Maya', 'Josh'],
-        'Maya knows every school secret. Josh always has Ashley’s back.'
-      ],
-      [
-        'The popular clique',
-        ['Madison', 'Brittany', 'Chloe'],
-        'Madison wants the crown. Brittany and Chloe are her closest allies.'
-      ],
-      [
-        'The crush',
-        ['Ryan'],
-        'Ryan is the popular guy Ashley has liked all year. Tonight could change everything.'
-      ],
-      [
-        'Prom night panic',
-        ['Ashley', 'Maya', 'Josh'],
-        'The rehearsal plan has gone missing. Follow three connected clues to reconstruct the performance, then prove yourself on the dance floor.'
-      ]
+      ['Meet Ashley', ['Ashley'], 'It is 2007. Ashley is a high-school senior with one big dream: prom queen, a dance with Ryan, and a performing arts scholarship.'],
+      ['Her best friends', ['Maya', 'Josh'], "Maya knows every school secret. Josh always has Ashley's back."],
+      ['The popular clique', ['Madison', 'Brittany', 'Chloe'], 'Madison wants the crown. Brittany and Chloe are her closest allies.'],
+      ['The crush', ['Ryan'], 'Ryan is the popular guy Ashley has liked all year. Tonight could change everything.'],
+      ['Prom night panic', ['Ashley', 'Maya', 'Josh'], 'The rehearsal plan has gone missing. Follow three connected clues to reconstruct the performance, then prove yourself on the dance floor.']
     ];
 
     function intro(i) {
@@ -372,20 +159,219 @@
         <h1>${p[0]}</h1>
         <div class="cast">${p[1].map(portrait).join('')}</div>
         <p>${p[2]}</p>
-        <button onclick="${i === 4 ? 'wheel()' : 'intro(' + (i + 1) + ')'}">
-          ${i === 4 ? 'Start adventure' : 'Next →'}
-        </button>
+        <button onclick="${i === 4 ? 'wheel()' : 'intro(' + (i + 1) + ')'}">${i === 4 ? 'Start adventure' : 'Next →'}</button>
       `);
     }
 
     function wheel() {
-      clues = [];
-      mistakes = 0;
-      locked = false;
-
+      clues = []; mistakes = 0; locked = false;
       const wedges = routes.map((r, i) => {
         const a = (i * 72 - 126) * Math.PI / 180;
         const b = a + 72 * Math.PI / 180;
         const m = (a + b) / 2;
-        return `
-          <path d="M160 160 L${160 + 155 * Math.cos(a)} ${160 + 155 * Math.sin(a)} A155 155 0 0 1 ${160 + 155 * Math.cos(b)}${
+        return `<path d="M160 160 L${160 + 155 * Math.cos(a)} ${160 + 155 * Math.sin(a)} A155 155 0 0 1 ${160 + 155 * Math.cos(b)} ${160 + 155 * Math.sin(b)}Z" fill="${['#f5a6cc','#ffe096','#9ad9cf','#c6b0f4','#f8b99e'][i]}" stroke="#38234e"/>
+          <text x="${160 + 100 * Math.cos(m)}" y="${168 + 100 * Math.sin(m)}" text-anchor="middle" font-size="30">${r.icon}</text>`;
+      }).join('');
+      show(`
+        <small>CHALLENGE 1 / 3</small>
+        <h1>Spin for your first clue</h1>
+        <p>Five objects, five different investigations. Spin to discover which trail Ashley follows.</p>
+        <div class="pointer">▼</div>
+        <div class="wheel" id="wheel"><svg viewBox="0 0 320 320">${wedges}<circle cx="160" cy="160" r="27" fill="#fff9ed" stroke="#38234e"/><text x="160" y="168" text-anchor="middle">★</text></svg></div>
+        <button id="spin" onclick="spin()">Spin!</button>
+        <p>${routes.map(r => r.icon + ' ' + r.name).join(' · ')}</p>
+      `);
+    }
+
+    function spin() {
+      if (locked) return;
+      locked = true;
+      const i = Math.floor(Math.random() * 5);
+      route = routes[i];
+      document.querySelector('#spin').disabled = true;
+      document.querySelector('#wheel').style.transform = `rotate(${1440 - i * 72}deg)`;
+      timer = setTimeout(puzzle, 2700);
+    }
+
+    function puzzle() {
+      show(`
+        <small>CHALLENGE 1 / 3</small>
+        <h1>${route.icon} ${route.name}</h1>
+        <div class="cast">${portrait('Ashley')}</div>
+        <p>${route.q}</p>
+        ${route.opts.map((o, i) => `<button onclick="answer(${i})">${o}</button>`).join('')}
+        <p class="hint" id="hint"></p>
+      `);
+    }
+
+    function answer(i) {
+      if (i !== route.answer) {
+        mistakes++;
+        document.querySelector('#hint').textContent = 'Look at the inscription or message again.';
+        return;
+      }
+      clues = [route.first];
+      show(`<h1>Clue one: ${route.first}</h1><p>${route.why}</p><button onclick="scene()">Go to the ${route.room}</button>`);
+    }
+
+    function scene() {
+      const lockers = Array.from({ length: 7 }, (_, i) => `
+        <g><rect x="${15 + i * 55}" y="65" width="49" height="154" rx="3" fill="#7899a9" stroke="#40576c"/>
+        <path d="M${23 + i * 55} 80h30m-30 5h30m-30 5h30" stroke="#40576c"/>
+        <rect x="${49 + i * 55}" y="139" width="5" height="17" fill="#e7d9b7"/></g>`).join('');
+
+      const decor =
+        route.room === 'School hallway' ? lockers :
+        route.room === 'Gymnasium' ? '<rect x="30" y="70" width="320" height="130" fill="#bd8b5b"/><path d="M190 70v130M30 135h320" stroke="#fff"/><circle cx="190" cy="135" r="35" fill="none" stroke="white"/>' :
+        route.room === 'Auditorium' ? '<path d="M0 35H420V210H0Z" fill="#793b68"/><path d="M30 35L90 210H0V35M390 35L330 210H420V35" fill="#a54f76"/><rect x="90" y="170" width="240" height="40" fill="#b98b66"/>' :
+        route.room === 'Dressing room' ? '<rect x="25" y="60" width="365" height="110" fill="#b8d4df" stroke="#8d674d" stroke-width="10"/><path d="M45 70l65 85m100-85l65 85" stroke="white" stroke-width="5"/>' :
+        '<rect x="20" y="65" width="380" height="95" fill="#a8c9d5"/><path d="M110 65v95m100-95v95m100-95v95" stroke="#fff" stroke-width="5"/><rect x="40" y="170" width="340" height="25" fill="#a67c62"/>';
+
+      show(`
+        <small>CHALLENGE 2 / 3</small>
+        <h1>Search the ${route.room}</h1>
+        ${hud()}
+        <p>Find the ${route.target}. Ashley remembers it was left ${route.where}. Tap objects to inspect them.</p>
+        <div class="stage"><svg viewBox="0 0 420 310">
+          <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f9e3c7"/><stop offset="1" stop-color="#d5b6b1"/></linearGradient></defs>
+          <rect width="420" height="310" fill="url(#wall)"/>
+          <path d="M0 210H420V310H0Z" fill="#c7a6aa"/>
+          <path d="M0 245H420M0 280H420M210 210L150 310M90 210L0 310M330 210L420 310" stroke="#ae8c96"/>
+          ${decor}
+          <g class="hot" tabindex="0" role="button" aria-label="Prom poster" onclick="miss()" onkeydown="if(event.key==='Enter')miss()">
+            <rect x="337" y="35" width="70" height="55" fill="#f5a6cc" stroke="#71486c"/>
+            <text x="372" y="57" text-anchor="middle" font-size="12">PROM</text>
+            <text x="372" y="74" text-anchor="middle" font-size="12">2007</text>
+          </g>
+          <g class="hot" tabindex="0" role="button" aria-label="Backpack" onclick="miss()" onkeydown="if(event.key==='Enter')miss()">
+            <rect x="35" y="218" width="42" height="51" rx="13" fill="#8066a8"/>
+            <rect x="42" y="244" width="28" height="17" rx="5" fill="#ad94d0"/>
+          </g>
+          <path d="M135 237v40m140-40v40" stroke="#59464b" stroke-width="8"/>
+          <rect x="120" y="225" width="170" height="15" rx="4" fill="#a97855"/>
+          <g class="hot" tabindex="0" role="button" aria-label="Inspect ${route.target}" onclick="found()" onkeydown="if(event.key==='Enter')found()">
+            <path d="M190 216l43-5 12 15-45 6Z" fill="#fff2bd" stroke="#6b5267"/>
+            <path d="M201 219l25-3m-22 7l25-3" stroke="#8c7891"/>
+          </g>
+          <g class="hot" tabindex="0" role="button" aria-label="Water bottle" onclick="miss()" onkeydown="if(event.key==='Enter')miss()">
+            <rect x="260" y="199" width="12" height="26" rx="4" fill="#77c7d5"/>
+            <rect x="263" y="194" width="6" height="6" fill="#eee"/>
+          </g>
+          <g>
+            <circle cx="325" cy="140" r="16" fill="#b87d58"/>
+            <path d="M306 140q0-30 36-20l3 20" fill="#34252d"/>
+            <path d="M307 160h36l8 57h-52Z" fill="#e7b75f"/>
+            <path d="M314 217v45m22-45v45" stroke="#4c4b68" stroke-width="9"/>
+          </g>
+        </svg></div>
+        <p id="hint" class="hint"></p>
+      `);
+    }
+
+    function miss() {
+      document.querySelector('#hint').textContent = 'Not the rehearsal document. Keep looking.';
+    }
+
+    function found() {
+      show(`
+        <h1>Found: ${route.target}</h1>
+        ${hud()}
+        <div class="note">${route.note}</div>
+        <p>${route.question}</p>
+        <input id="num" type="number" min="0">
+        <button onclick="number(2)">Submit</button>
+        <p id="hint"></p>
+      `);
+    }
+
+    function number(n) {
+      const expected = n === 2 ? route.second : route.third;
+      const v = document.querySelector('#num').value;
+      if (v === '' || Number(v) !== expected) {
+        mistakes++;
+        document.querySelector('#hint').textContent = 'Check the numbers and try again.';
+        return;
+      }
+      clues.push(expected);
+      if (n === 2) {
+        show(`<h1>Clue two: ${expected}</h1>${hud()}<p>The document directs Ashley to the backstage equipment check. One last clue will complete the rehearsal plan.</p><button onclick="third()">Go backstage</button>`);
+      } else {
+        show(`<h1>Clue three: ${expected}</h1>${hud()}<p>The three numbers identify the rehearsal sections. Together they tell Ashley how many beats to practise: ${clues.join(' + ')}.</p><button onclick="dance()">Start dance rehearsal</button>`);
+      }
+    }
+
+    function third() {
+      show(`
+        <small>CHALLENGE 3 / 3</small>
+        <h1>Backstage equipment check</h1>
+        ${hud()}
+        <div class="cast">${portrait('Josh')}${portrait('Ashley')}</div>
+        <div class="note">${route.final}</div>
+        <input id="num" type="number" min="0">
+        <button onclick="number(3)">Submit</button>
+        <p id="hint"></p>
+      `);
+    }
+
+    function dance() {
+      score = 0; step = 0;
+      sequence = Array.from({ length: clues.reduce((a, b) => a + b, 0) }, () => Math.floor(Math.random() * 4));
+      beat();
+    }
+
+    const arrows = ['←', '↑', '↓', '→'];
+
+    function beat() {
+      if (step >= sequence.length) { ending(); return; }
+      locked = false;
+      show(`
+        <small>PROM PERFORMANCE · BEAT ${step + 1}/${sequence.length}</small>
+        <h1>Dance with the rhythm!</h1>
+        <p>Tap the matching arrow before the beat expires. Score ${score}/${sequence.length}</p>
+        <div class="cast">${portrait('Ashley')}${portrait('Ryan')}</div>
+        <div class="beat">${arrows[sequence[step]]}</div>
+        <div style="text-align:center">${arrows.map((a, i) => `<button onclick="hit(${i})">${a}</button>`).join('')}</div>
+      `);
+      timer = setTimeout(() => hit(-1), 1800);
+    }
+
+    function hit(i) {
+      if (locked) return;
+      locked = true;
+      clearTimeout(timer);
+      if (i === sequence[step]) score++;
+      step++;
+      beat();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (document.querySelector('.beat')) {
+        const i = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'].indexOf(e.key);
+        if (i >= 0) { e.preventDefault(); hit(i); }
+      }
+    });
+
+    function ending() {
+      clearTimeout(timer);
+      const ratio = score / sequence.length;
+      const n = ratio >= 0.8 && mistakes <= 2 ? 0 : ratio >= 0.5 ? 1 : 2;
+      const ends = [
+        ["Ashley's dream night", ['Ashley', 'Ryan'], 'Ashley is crowned prom queen, dances with Ryan and earns the performing arts scholarship.'],
+        ['Madison steals the spotlight', ['Madison', 'Ryan'], "Madison wins the crown, dances with Ryan and receives the scholarship. Ashley's friends remind her that one night does not define her."],
+        ['Prom night disaster', ['Ashley', 'Ryan'], 'Ashley wins the crown, but trips during the dance. "Oh my God, you are so clumsy," Ryan says. The scouts choose not to award her the scholarship. Maya and Josh help her up.']
+      ];
+      const p = ends[n];
+      show(`
+        <small>ENDING ${n + 1} / 3 · ${score}/${sequence.length} BEATS</small>
+        <h1>${p[0]}</h1>
+        <div class="cast">${p[1].map(portrait).join('')}</div>
+        <p>${p[2]}</p>
+        <button onclick="intro(0)">Replay adventure</button>
+        <button onclick="home()">Home</button>
+      `);
+    }
+
+    home();
+  </script>
+</body>
+</html>
